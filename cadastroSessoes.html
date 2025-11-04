@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Sessões</title>
+
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg" style="background-color: #8d79f1;" data-bs-theme="dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="">
+                <img src="./img/cinema.png" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+                Cinema Entre Quadros
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item"> <a class="nav-link" href="./cadastroFilmes.html">Cadastro de filmes</a></li>
+                <li class="nav-item"> <a class="nav-link" href="./cadastroSalas.html">Cadastro de salas</a></li>
+                <li class="nav-item"> <a class="nav-link disabled" href="./cadastroSessoes.html">Cadastro de sessões</a>
+                </li>
+                <li class="nav-item"> <a class="nav-link" href="./index.html">Menu</a></li>
+                <li class="nav-item"> <a class="nav-link" href="./vendaIngressos.html">Venda de ingressos</a></li>
+                <li class="nav-item"> <a class="nav-link" href="./sessoes.html">Listagem de sessões</a></li>
+
+
+
+            </ul>
+        </div>
+        <!-- Navbar content -->
+    </nav>
+
+    <div class="container">
+        <h2 class="text-center fw-bold" style="color: #6B2346;">Cadastro de Sessões</h2>
+        <hr>
+
+        <div class="row">
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" placeholder="Digite a sessão">
+
+                    <button type="button" class="btn text-white fw-bold mx-0.3"
+                        style="background-color: #8d79f1;">Buscar</button>
+
+                    <button id="btnNovaSessao" class="btn text-white fw-bold mx-2" style="background-color: #8d79f1;"
+                        data-bs-toggle="modal" data-bs-target="#idModalSessao">
+                        Adicionar Sessão
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- fim row -->
+
+        <hr>
+        <div class="row">
+            <div class="col-12">
+
+                <table id="tabelaSessoes" class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Filme</th>
+                            <th scope="col">Sala</th>
+                            <th scope="col">Data e Hora</th>
+                            <th scope="col">Preço</th>
+                            <th scope="col">Idioma</th>
+                            <th scope="col">Formato</th>
+                            <th scope="col">Editar / Excluir</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- fim table -->
+            </div>
+        </div>
+        <!-- fim row -->
+
+        
+        <!-- Modal: Cadastro e Edição Sessão-->
+        <div class="modal fade" id="idModalSessao" tabindex="-1" aria-labelledby="idModalSessao" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header text-white" style="background-color: #6B2346;">
+                        <h5 class="modal-title" id="idModalSessaoTitulo">Cadastrar Nova Sessão</h5>
+                        <button id="btnFecharModalSessao" type="button" class="btn-close btn-close-white"
+                            data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="formSessao">
+                            <input type="hidden" id="idSessao">
+
+                            <select id="selectFilme" class="form-select mb-2" required>
+                                <option value="" disabled selected>Selecione o filme</option>
+                            </select>
+
+                            <select id="selectSala" class="form-select mb-2" required>
+                                <option value="" disabled selected>Selecione a sala</option>
+                            </select>
+
+                            <input type="datetime-local" class="form-control mb-2" id="dataHora" required>
+
+                            <input type="number" class="form-control mb-2" id="preco" placeholder="Preço (R$)" min="0"
+                                step="0.01" required>
+
+                            <select id="idioma" class="form-select mb-2" required>
+                                <option value="" disabled selected>Selecione o idioma</option>
+                                <option value="Dublado">Dublado</option>
+                                <option value="Legendado">Legendado</option>
+                            </select>
+
+                            <select id="formato" class="form-select mb-2" required>
+                                <option value="" disabled selected>Selecione o formato</option>
+                                <option value="2D">2D</option>
+                                <option value="3D">3D</option>
+                            </select>
+                        </form>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-primary" id="btnSalvarSessao">Salvar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal: Excluir Filme -->
+        <div class="modal fade" id="modalExcluirSessao" tabindex="-1" aria-labelledby="modalExcluirSessao"
+            aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-dark">
+                        <img src="./img/aviso.png" alt="" class="img-fluid">
+                        &nbsp;&nbsp;&nbsp;
+                        <h4 class="modal-title text-white">Alerta</h4>
+                        <button id="btnFechar" type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Fechar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <h5>Deseja realmente excluir o registro?</h5>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="button" class="btn btn-danger" id="btnExcluirSessao"
+                                data-bs-dismiss="modal">Excluir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script type="module" src="./controller/sessaoController.js"></script>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
